@@ -1,917 +1,522 @@
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Chimambo SU - Soluções Digitais</title>
 <style>
-* {
-margin: 0;
-padding: 0;
-box-sizing: border-box;
-        }
-body {
-font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-line-height: 1.6;
-color: #333333;
-display: flex;
-flex-direction: column;
-min-height: 100vh;
-        }
-/* Header */
-header {
-background: rgb(255, 255, 255);
-border-bottom: 1px solid #e0e0e0;
-position: sticky;
-top: 0;
-z-index: 100;
-box-shadow: 0 2px 4px rgba(0,0,0,0.05);
-        }
-.header-container {
-max-width: 1200px;
-margin: 0 auto;
-padding: 0 20px;
-height: 64px;
-display: flex;
-align-items: center;
-justify-content: space-between;
-        }
-.logo {
-display: flex;
-align-items: center;
-gap: 10px;
-font-weight: bold;
-font-size: 20px;
-color: #21a6e4;
-text-decoration: none;
-cursor: pointer;
-        }
-.logo-icon {
-width: 36px;
-height: 36px;
-background:#21a6e4;
-border-radius: 50%;
-display: flex;
-align-items: center;
-justify-content: center;
-color: white;
-font-size: 20px;
-        }
-nav {
-display: flex;
-gap: 30px;
-        }
-nav a {
-color: #666;
-text-decoration: none;
-font-size: 14px;
-transition: color 0.3s;
-        }
-nav a:hover, nav a.active {
-color:#21a6e4;
-font-weight: 600;
-        }
-.header-actions {
-display: flex;
-gap: 10px;
-        }
-.btn {
-padding: 8px 16px;
-border-radius: 6px;
-text-decoration: none;
-border: none;
-cursor: pointer;
-font-size: 14px;
-transition: all 0.3s;
-font-weight: 500;
-        }
-.btn-ghost {
-color: #21a6e4;
-background: transparent;
-border: 1px solid #21a6e4;
-        }
-.btn-ghost:hover {
-background: #21a6e4;
-color: white;
-        }
-.btn-primary {
-background:#21a6e4;
-color: white;
-        }
-.btn-primary:hover {
-background: #1a85b6;
-        }
-.btn-secondary {
-background: #21a6e4;
-color: rgb(255, 255, 255);
-        }
-.btn-secondary:hover {
-background:#1a85b6;
-        }
-/* Main */
-main {
-flex: 1;
-        }
-.container {
-max-width: 1200px;
-margin: 0 auto;
-padding: 0 20px;
-        }
-.section {
-padding: 60px 20px;
-        }
-.section-hero {
-background: linear-gradient(135deg, #5ec6d8 0%, #21a6e4 100%);
-color: white;
-padding: 100px 20px;
-text-align: center;
-        }
-.section-hero img {
-max-width: 400px;
-width: 100%;
-display: block;
-margin: 0 auto 24px;
-border-radius: 12px;
-        }
-.section-hero h1 {
-font-size: 48px;
-margin-bottom: 20px;
-font-weight: 700;
-        }
-.section-hero p {
-font-size: 20px;
-margin-bottom: 30px;
-opacity: 0.9;
-        }
-h2 {
-font-size: 36px;
-margin-bottom: 30px;
-text-align: center;
-color: #1a1a1a;
-        }
-h3 {
-font-size: 24px;
-margin-bottom: 15px;
-color:#21a6e4;
-        }
-.grid {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-gap: 30px;
-margin-bottom: 30px;
-        }
-.card {
-border: 1px solid #e0e0e0;
-border-radius: 8px;
-padding: 30px;
-transition: all 0.3s;
-        }
-.card:hover {
-box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-transform: translateY(-5px);
-        }
-.card h3 {
-margin-top: 0;
-        }
-.card p {
-color: #666;
-margin: 10px 0;
-        }
-/* Form */
-form {
-max-width: 500px;
-margin: 30px auto;
-        }
-.form-group {
-margin-bottom: 20px;
-        }
-label {
-display: block;
-margin-bottom: 8px;
-font-weight: 500;
-color: #333;
-        }
-input, textarea, select {
-width: 100%;
-padding: 10px;
-border: 1px solid #ddd;
-border-radius: 4px;
-font-size: 14px;
-font-family: inherit;
-        }
-textarea {
-resize: vertical;
-min-height: 120px;
-        }
-small {
-font-size: 12px;
-        }
-/* Toast notifications */
-.toast {
-position: fixed;
-bottom: 24px;
-right: 24px;
-background: #1a1a1a;
-color: #fff;
-padding: 14px 22px;
-border-radius: 8px;
-box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-z-index: 1000;
-max-width: 340px;
-font-size: 14px;
-line-height: 1.5;
-opacity: 0;
-transform: translateY(20px);
-transition: opacity 0.3s ease, transform 0.3s ease;
-pointer-events: none;
-        }
-.toast.show {
-opacity: 1;
-transform: translateY(0);
-pointer-events: auto;
-        }
-.toast.success {
-background: #16a34a;
-        }
-.toast.error {
-background: #dc2626;
-        }
-/* Footer */
-footer {
-background: #f5f5f5;
-border-top: 1px solid #e0e0e0;
-padding: 40px 20px 20px;
-margin-top: 60px;
-        }
-.footer-content {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-gap: 30px;
-margin-bottom: 30px;
-        }
-.footer-section h4 {
-font-size: 16px;
-margin-bottom: 15px;
-color:#21a6e4;
-        }
-.footer-section ul {
-list-style: none;
-        }
-.footer-section ul li {
-margin-bottom: 8px;
-        }
-.footer-section a {
-color: #666;
-text-decoration: none;
-        }
-.footer-section a:hover {
-color:#21a6e4;
-        }
-.footer-bottom {
-border-top: 1px solid #ddd;
-padding-top: 20px;
-text-align: center;
-color: #999;
-font-size: 14px;
-        }
-.hidden {
-display: none !important;
-        }
-@media (max-width: 1024px) {
-  .header-container {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 16px;
-    height: auto;
-    padding: 16px 20px;
-  }
-  .header-actions {
-    justify-content: center;
-    width: 100%;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-  nav {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 18px;
-    width: 100%;
-  }
-  .section-hero {
-    padding: 80px 20px;
-  }
-  .section {
-    padding: 50px 20px;
-  }
-  .grid {
-    gap: 24px;
-  }
+:root {
+  --blue: #21a6e4;
+  --blue-dark: #1a85b6;
+  --blue-soft: #5ec6d8;
+  --ink: #0f172a;
+  --text: #334155;
+  --muted: #64748b;
+  --border: #dfeaf3;
+  --surface: #ffffff;
+  --surface-alt: #f7fbff;
 }
-@media (max-width: 768px) {
-  html {
-    font-size: 15px;
-  }
-  .header-container {
-    flex-direction: column;
-    align-items: stretch;
-    text-align: center;
-  }
-  .logo {
-    justify-content: center;
-    width: 100%;
-  }
-  nav {
-    gap: 12px;
-    padding-top: 10px;
-  }
-  nav a {
-    font-size: 13px;
-    padding: 8px 6px;
-  }
-  .header-actions {
-    width: 100%;
-    justify-content: center;
-  }
-  .section-hero {
-    padding: 50px 16px;
-  }
-  .section-hero h1 {
-    font-size: 30px;
-  }
-  .section-hero p {
-    font-size: 16px;
-  }
-  .section-hero img {
-    max-width: 100%;
-    margin-bottom: 20px;
-  }
-  .section {
-    padding: 30px 16px;
-  }
-  .container {
-    padding: 0 16px;
-  }
-  .grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-  .card {
-    padding: 24px;
-  }
-  form {
-    width: 100%;
-    padding: 0;
-    margin: 0;
-  }
-  .form-group {
-    margin-bottom: 16px;
-  }
-  .footer-content {
-    grid-template-columns: 1fr;
-  }
-  #page-contacto .container > div {
-    display: block;
-  }
-  #page-contacto .container > div > div {
-    width: 100%;
-  }
-  #page-contacto .container {
-    max-width: 100%;
-  }
-  .toast {
-    left: 16px;
-    right: 16px;
-    bottom: 16px;
-    max-width: none;
-  }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--text);
+  background: linear-gradient(135deg, #f7fbff 0%, #eef7ff 100%);
+  line-height: 1.6;
+}
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 10px 30px rgba(15,23,42,0.04);
+}
+.container { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+.navbar { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; gap: 16px; }
+.logo { display: flex; align-items: center; gap: 10px; color: var(--blue); font-weight: 800; font-size: 1.1rem; }
+.logo-badge {
+  width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--blue), var(--blue-dark)); color: white;
+  box-shadow: 0 10px 22px rgba(33,166,228,0.24);
+}
+.nav-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.nav-links a {
+  padding: 8px 12px; border-radius: 999px; color: var(--muted); font-weight: 600; transition: 0.2s ease;
+}
+.nav-links a:hover, .nav-links a.active { background: rgba(33,166,228,0.12); color: var(--blue); }
+.header-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; padding: 10px 16px; border-radius: 999px; border: none;
+  font-weight: 700; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary { background: linear-gradient(135deg, var(--blue), var(--blue-dark)); color: white; box-shadow: 0 12px 24px rgba(33,166,228,0.22); }
+.btn-secondary { background: linear-gradient(135deg, var(--blue-soft), var(--blue)); color: white; box-shadow: 0 12px 24px rgba(33,166,228,0.2); }
+.btn-ghost { border: 1px solid var(--blue); color: var(--blue); background: transparent; box-shadow: none; }
+main { padding-bottom: 48px; }
+.page { display: block; }
+.hidden { display: none !important; }
+.hero { padding: 72px 0 40px; }
+.hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 24px; align-items: center; }
+.hero-copy h1 { font-size: clamp(2rem, 4vw, 3.3rem); color: var(--ink); margin-bottom: 16px; line-height: 1.1; }
+.hero-copy p { font-size: 1.04rem; color: var(--text); margin-bottom: 24px; max-width: 650px; }
+.pill { display: inline-block; padding: 8px 12px; border-radius: 999px; background: rgba(33,166,228,0.14); color: var(--blue); font-weight: 700; margin-bottom: 14px; }
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+.hero-panel, .card, .panel {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 24px; box-shadow: 0 18px 45px rgba(15,23,42,0.08);
+}
+.hero-panel { padding: 24px; position: relative; overflow: hidden; }
+.hero-panel::before {
+  content: ""; position: absolute; inset: auto -50px -60px auto; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(33,166,228,0.16), transparent 70%);
+}
+.hero-panel h3 { color: var(--blue); margin-bottom: 10px; }
+.metrics { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; margin-top: 16px; }
+.metric { padding: 14px; border-radius: 16px; background: var(--surface-alt); border: 1px solid rgba(33,166,228,0.13); }
+.metric strong { display: block; font-size: 1.25rem; color: var(--ink); }
+.metric span { color: var(--muted); font-size: 0.9rem; }
+.section { padding: 48px 0; }
+.section-title { text-align: center; margin-bottom: 28px; }
+.section-title h2 { color: var(--ink); font-size: 1.9rem; margin-bottom: 8px; }
+.section-title p { color: var(--muted); max-width: 720px; margin: 0 auto; }
+.grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.card { padding: 24px; position: relative; overflow: hidden; }
+.card h3 { color: var(--blue); margin-bottom: 10px; font-size: 1.16rem; }
+.card p { color: var(--muted); }
+.card .icon { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgba(33,166,228,0.12); color: var(--blue); margin-bottom: 12px; font-size: 1.1rem; }
+.split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; align-items: start; }
+.panel { padding: 24px; }
+.panel h3 { color: var(--blue); margin-bottom: 12px; }
+form { max-width: 620px; margin: 0 auto; }
+.form-group { margin-bottom: 16px; }
+label { display: block; margin-bottom: 8px; font-weight: 700; color: var(--ink); }
+input, textarea, select { width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; font-size: 0.96rem; background: #fbfdff; color: var(--ink); }
+textarea { min-height: 120px; resize: vertical; }
+.small { color: var(--muted); font-size: 0.92rem; }
+ul { padding-left: 18px; color: var(--muted); }
+li { margin-bottom: 6px; }
+footer {
+  background: #0f172a; color: #e2e8f0; padding: 40px 0 26px; margin-top: 42px;
+}
+.footer-grid { display: grid; gap: 26px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 22px; }
+.footer-grid h4 { color: #7dd3fc; margin-bottom: 10px; }
+.footer-grid a { color: #cbd5e1; }
+.footer-grid a:hover { color: var(--blue); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.14); padding-top: 16px; color: #94a3b8; font-size: 0.95rem; }
+.toast {
+  position: fixed; right: 20px; bottom: 20px; background: #111827; color: white; padding: 14px 18px; border-radius: 14px;
+  box-shadow: 0 16px 32px rgba(0,0,0,0.2); opacity: 0; transform: translateY(12px); transition: 0.3s ease; pointer-events: none; max-width: 320px;
+}
+.toast.show { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.toast.error { background: #dc2626; }
+@media (max-width: 900px) {
+  .hero-grid, .split { grid-template-columns: 1fr; }
+  .navbar { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 640px) {
+  .metrics { grid-template-columns: 1fr; }
+  .header-actions { width: 100%; }
+  .btn { width: 100%; }
 }
 </style>
 </head>
 <body>
-<!-- Header -->
 <header>
-<div class="header-container">
-<a href="#" class="logo" onclick="navigate('/'); return false">
-<div class="logo-icon">🌿</div>
-<span>Chimambo <strong>SU</strong></span>
-</a>
-<nav id="nav">
-<a href="#" onclick="navigate('/'); return false" class="nav-link active" data-page="/">Início</a>
-<a href="#" onclick="navigate('/servicos'); return false" class="nav-link" data-page="/servicos">Serviços</a>
-<a href="#" onclick="navigate('/sobre'); return false" class="nav-link" data-page="/sobre">Sobre</a>
-<a href="#" onclick="navigate('/contacto'); return false" class="nav-link" data-page="/contacto">Contacto</a>
-<a href="#" onclick="navigate('/recrutamento'); return false" class="nav-link" data-page="/recrutamento">Recrutamento</a>
-</nav>
-<div class="header-actions">
-<a href="#" onclick="navigate('/auth'); return false" class="btn btn-ghost">Entrar</a>
-<a href="#" onclick="navigate('/pedido'); return false" class="btn btn-secondary">Pedir Serviço</a>
-</div>
-</div>
+  <div class="container navbar">
+    <a href="#" class="logo" onclick="navigate('/'); return false">
+      <div class="logo-badge">🌿</div>
+      <span>Chimambo <strong>SU</strong></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#" class="active" data-page="/" onclick="navigate('/'); return false">Início</a>
+      <a href="#" data-page="/servicos" onclick="navigate('/servicos'); return false">Serviços</a>
+      <a href="#" data-page="/sobre" onclick="navigate('/sobre'); return false">Sobre</a>
+      <a href="#" data-page="/contacto" onclick="navigate('/contacto'); return false">Contacto</a>
+      <a href="#" data-page="/recrutamento" onclick="navigate('/recrutamento'); return false">Recrutamento</a>
+      <a href="#" data-page="/dashboard" onclick="navigate('/dashboard'); return false">Painel</a>
+    </nav>
+    <div class="header-actions">
+      <a href="#" class="btn btn-ghost" onclick="navigate('/auth'); return false">Entrar</a>
+      <a href="#" class="btn btn-secondary" onclick="navigate('/pedido'); return false">Pedir serviço</a>
+    </div>
+  </div>
 </header>
-<!-- Main Content -->
 <main>
-<!-- Página: Início -->
-<div id="page-home" class="page">
-<div class="section-hero">
-<img src="./imag/imag_1.jpg" alt="Equipa Chimambo SU">
-<div class="container">
-<h1 style="color: #070b0e;">Bem-vindo ao Chimambo SU</h1>
-<p style="color: #070b0e;">Ambientes impecáveis, seguros e prontos para o seu dia</p>
-<a href="#" onclick="navigate('/servicos'); return false" class="btn btn-primary" style="padding: 12px 30px; display: inline-block;">Explorar Serviços</a>
-</div>
-</div>
-<div class="section">
-<img style="margin: 0 auto 30px;display: block; max-width: 500px; width: 100%; border-radius: 12px;" src="imag/imag_3.jpg" alt="Profissionais Chimambo SU" loading="lazy">
-<div class="container">
-<h2>Por que escolher-nos?</h2>
-<div class="grid">
-<div class="card">
-<h3>💼 Profissionalismo</h3>
-<p>Equipa qualificada com experiência em diversos serviços.</p>
-</div>
-<div class="card">
-<h3>⚡ Qualidade</h3>
-<p>Entregamos soluções de alta qualidade e performance.</p>
-</div>
-<div class="card">
-<h3>🎯 Resultados</h3>
-<p>Focamos em resultados mensuráveis e satisfação do cliente.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Página: Recrutamento -->
-<div id="page-recrutamento" class="page hidden">
-<div class="section">
-<div class="container">
-<h2>Candidate-se a um Serviço</h2>
-<form id="uploadForm" style="max-width: 600px; margin: 0 auto;">
-<div class="form-group">
-<label for="titulo">Nome completo</label>
-<input type="text" id="titulo" placeholder="Ex: Jose Antonio Ribeiro" required>
-</div>
-<div class="form-group">
-<label for="disciplinaMaterial">Serviço pretendido</label>
-<select id="disciplinaMaterial" required>
-<option value="">Selecione o serviço</option>
-<option value="Doméstica">Doméstica</option>
-<option value="Jardinagem">Jardinagem</option>
-<option value="Consultoria Digital">Consultoria Digital</option>
-<option value="Babá">Babá</option>
-<option value="Manutenção & Suporte">Manutenção &amp; Suporte</option>
-<option value="Recrutamento e Terceirização">Recrutamento e Terceirização</option>
-</select>
-</div>
-<div class="form-group">
-<label for="arquivo">Currículo (PDF, Word ou foto)</label>
-<input type="file" id="arquivo" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" required>
-<small style="color:#888; display:block; margin-top:6px;">Depois de enviar, anexe este ficheiro na conversa do WhatsApp que se irá abrir.</small>
-</div>
-<div class="form-group">
-<label for="descricao">Descrição</label>
-<textarea id="descricao" rows="3" placeholder="Conte-nos sobre a sua experiência e disponibilidade"></textarea>
-</div>
-<button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">Enviar Candidatura</button>
-</form>
-</div>
-</div>
-</div>
-<!-- Página: Serviços -->
-<div id="page-servicos" class="page hidden">
-<div class="section">
-<div class="container">
-<h2>Nossos Serviços</h2>
-<div class="grid">
-<div class="card">
-<h3>Doméstica</h3>
-<p>Serviços de limpeza e cozinha com as melhores empregadas qualificadas para o serviço.</p>
-</div>
-<div class="card">
-<h3>Babá</h3>
-<p>Deixe os seus filhos nas mãos certas com uma babá qualificada para o serviço.</p>
-</div>
-<div class="card">
-<h3>Jardinagem</h3>
-<p>Manutenção de gramados, podas de árvores, controlo de pragas e paisagismo residencial ou de condomínios.</p>
-</div>
-<div class="card">
-<h3>Consultoria Digital</h3>
-<p>Estratégia digital para adequar às suas preferências. Análise e recomendações personalizadas.</p>
-</div>
-<div class="card">
-<h3>Manutenção & Suporte</h3>
-<p>Suporte contínuo, atualizações e melhorias.</p>
-</div>
-<div class="card">
-<h3>Recrutamento e Terceirização de Profissionais</h3>
-<p>Análise e seleção dos candidatos para o serviço.</p>
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Página: Sobre -->
-<div id="page-sobre" class="page hidden">
-<div>
-<img style="margin: 0 auto ; display: block; max-width: 800px; width: 100%;" src="imag/imag_4.jpg" alt="Equipa Chimambo SU" loading="lazy">
-</div>
-<div class="section">
-<div class="container">
-<h2>Sobre Chimambo SU</h2>
-<div style="max-width: 800px; margin: 0 auto; line-height: 1.8;">
-<p><strong>Chimambo SU Lda</strong> é uma empresa angolana prestadora de serviços nas áreas de doméstica, babá, limpeza e jardinagem.</p>
-<h3 style="margin-top: 30px;">Nossa Missão</h3>
-<p>Transformar as necessidades em soluções, ajudando empresas e indivíduos com serviços competentes.</p>
-<h3 style="margin-top: 30px;">Nossa Visão</h3>
-<p>Ser a empresa de referência em Angola conhecida pela excelência, inovação e compromisso com o sucesso dos nossos clientes.</p>
-<h3 style="margin-top: 30px;">Valores</h3>
-<ul style="margin-left: 20px;">
-<li>Qualidade em tudo que fazemos</li>
-<li>Inovação contínua</li>
-<li>Excelência no atendimento</li>
-<li>Integridade e transparência</li>
-<li>Compromisso com resultados</li>
-</ul>
-<h3 style="margin-top: 30px;">Experiência</h3>
-<p>Com vários anos de experiência no mercado, atendendo clientes de diversos setores.</p>
-</div>
-</div>
-</div>
-</div>
-<!-- Página: Contacto -->
-<div id="page-contacto" class="page hidden" ; >
-
-<div class="section"  >
-<div class="container" >
-
-</div>
-</div>
-
-<div style="max-width: 3000px; margin: 0 auto; line-height: 1.8;">
-
-<div>
-<h2>Entre em Contacto</h2>
-
-   
-<form id="contactForm">
-     <h3>Envie-nos uma Mensagem</h3>
-<div class="form-group">
-<label for="contactNome">Nome</label>
-<input type="text" id="contactNome" required>
-</div>
-<div class="form-group">
-<label for="contactEmail">Email</label>
-<input type="email" id="contactEmail" required>
-</div>
-<div class="form-group">
-<label for="contactMensagem">Mensagem</label>
-<textarea id="contactMensagem" required></textarea>
-</div>
-<button type="submit" class="btn btn-primary" style="width: 100%; cursor: pointer;">Enviar Mensagem</button>
-
-<h3>Informações</h3>
-<div style="margin-bottom: 20px;">
-<p><strong>Email:</strong></p>
-<p><a href="mailto:manning.chimambo@gmail.com">manning.chimambo@gmail.com</a></p>
-</div>
-<div style="margin-bottom: 20px;">
-<p><strong>Telefone:</strong></p>
-<p><a href="tel:+244972614174">+244 972 614 174</a></p>
-</div>
-<div>
-<p><strong>Localização:</strong></p>
-<p>Luanda, Patriota, Angomart</p>
-
-</form>
-<div  >
-
-
-</div>
-<div>
-
-
-
-</div>
-</div>
-</div>
-</div>
-</div>
-<!-- Página: Fazer Pedido -->
-<div id="page-pedido" class="page hidden">
-<div class="section">
-<div class="container">
-<h2>Faça um Pedido</h2>
-<form id="pedidoForm" style="max-width: 600px; margin: 0 auto;">
-<div class="form-group">
-<label for="pedidoServico">Tipo de Serviço *</label>
-<select id="pedidoServico" required>
-<option value="">Selecione um serviço...</option>
-<option value="domestica">Doméstica</option>
-<option value="baba">Babá</option>
-<option value="jardinagem">Jardinagem</option>
-<option value="consultoria">Consultoria Digital</option>
-<option value="manutencao">Manutenção & Suporte</option>
-<option value="outros">Outros</option>
-</select>
-</div>
-<div class="form-group">
-<label for="pedidoDescricao">Descrição do Pedido *</label>
-<textarea id="pedidoDescricao" placeholder="Descreva o seu pedido em detalhe..." required></textarea>
-</div>
-<div class="form-group">
-<label for="pedidoOrcamento">Periodicidade do Serviço *</label>
-<select id="pedidoOrcamento" required>
-<option value="">Selecione a periodicidade...</option>
-<option value="diario">Diário</option>
-<option value="semanal">Semanal</option>
-<option value="mensal">Mensal</option>
-<option value="anual">Anual</option>
-</select>
-</div>
-<div class="form-group">
-<label for="pedidoNome">Seu Nome *</label>
-<input type="text" id="pedidoNome" required>
-</div>
-<div class="form-group">
-<label for="pedidoEmail">Email *</label>
-<input type="email" id="pedidoEmail" required>
-</div>
-<div class="form-group">
-<label for="pedidoTelefone">Telefone *</label>
-<input type="tel" id="pedidoTelefone" required>
-</div>
-<button type="submit" class="btn btn-secondary" style="width: 100%; padding: 12px; cursor: pointer;">Enviar Pedido</button>
-</form>
-</div>
-</div>
-</div>
-<!-- Página: Autenticação -->
-<div id="page-auth" class="page hidden">
-<div class="section">
-<div class="container">
-<h2 id="auth-title">Login</h2>
-<form id="authForm" style="max-width: 400px; margin: 0 auto;">
-<div class="form-group">
-<label for="authEmail">Email</label>
-<input type="email" id="authEmail" required>
-</div>
-<div class="form-group">
-<label for="authSenha">Senha</label>
-<input type="password" id="authSenha" required>
-</div>
-<div id="confirm-password-group" class="form-group hidden">
-<label for="confirm-pass">Confirmar Senha</label>
-<input type="password" id="confirm-pass">
-</div>
-<button type="submit" id="auth-btn" class="btn btn-primary" style="width: 100%; padding: 12px; cursor: pointer;">Entrar</button>
-</form>
-<p style="text-align: center; margin-top: 20px;">
-<span id="auth-toggle-text">Não tem conta? </span>
-<a href="#" onclick="toggleAuthMode(); return false" style="color: #21a6e4; text-decoration: none; font-weight: 600;">
-<span id="auth-toggle-link">Cadastre-se</span>
-</a>
-</p>
-</div>
-</div>
-</div>
-<!-- Página: Dashboard -->
-<div id="page-dashboard" class="page hidden">
-<div class="section">
-<div class="container">
-<a href="#" onclick="navigate('/'); return false" style="color:#21a6e4; text-decoration:none; font-weight:600; display:inline-block; margin-bottom:20px;">← Voltar ao início</a>
-<h2>Dashboard</h2>
-<div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
-<div class="card" style="background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);">
-<h3 style="color: #1e40af;">📊 Projetos</h3>
-<p style="font-size: 32px; font-weight: bold; color: #1e40af;">12</p>
-</div>
-<div class="card" style="background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);">
-<h3 style="color: #16a34a;">👥 Clientes</h3>
-<p style="font-size: 32px; font-weight: bold; color: #16a34a;">8</p>
-</div>
-<div class="card" style="background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);">
-<h3 style="color: #7e22ce;">💰 Receita</h3>
-<p style="font-size: 32px; font-weight: bold; color: #7e22ce;">50k Kz</p>
-</div>
-<div class="card" style="background: linear-gradient(135deg, #fed7aa 0%, #fdba74 100%);">
-<h3 style="color: #b45309;">⏳ Pendentes</h3>
-<p style="font-size: 32px; font-weight: bold; color: #b45309;">3</p>
-</div>
-</div>
-</div>
-</div>
-</div>
+  <section id="page-home" class="page">
+    <div class="container hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="pill">Plataforma corporativa</div>
+          <h1>Bem-vindo — Soluções de confiança para a sua casa e empresa</h1>
+          <p>Na Chimambo SU ajudamos a simplificar o seu dia: solicite serviços, acompanhe execuções e fale diretamente com a nossa equipa. Rápido, transparente e confiável.</p>
+          <div class="hero-actions">
+            <a href="#" class="btn btn-primary" onclick="navigate('/auth'); return false">Abrir painel</a>
+            <a href="#" class="btn btn-secondary" onclick="navigate('/pedido'); return false">Solicitar serviço</a>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <h3>Como pode usar a Chimambo</h3>
+          <p class="small">Peça um serviço em minutos e acompanhe tudo até à entrega. Fale connosco por WhatsApp para suporte rápido.</p>
+          <div class="metrics">
+            <div class="metric"><strong>+500</strong><span>Clientes satisfeitos</span></div>
+            <div class="metric"><strong>+1k</strong><span>Pedidos concluídos</span></div>
+            <div class="metric"><strong>120</strong><span>Profissionais disponíveis</span></div>
+          </div>
+          <div style="margin-top:16px;">
+            <div class="small">• Solicite serviços domésticos e para empresas</div>
+            <div class="small">• Acompanhe o estado do seu pedido</div>
+            <div class="small">• Contacto direto via WhatsApp</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Porque esta identidade ficou mais forte</h2>
+          <p>O novo visual mantém a cor azul da marca, mas ganha estrutura, profundidade e uma sensação muito mais profissional.</p>
+        </div>
+        <div class="grid">
+          <div class="card">
+            <div class="icon">✦</div>
+            <h3>Estrutura</h3>
+            <p>Uma navegação mais clara, com blocos bem organizados e mais presença visual.</p>
+          </div>
+          <div class="card">
+            <div class="icon">◎</div>
+            <h3>Fluxo</h3>
+            <p>O utilizador encontra mais rápido os serviços, pedidos e áreas de acesso.</p>
+          </div>
+          <div class="card">
+            <div class="icon">▣</div>
+            <h3>Profissionalismo</h3>
+            <p>O destaque azul e a composição mais limpa reforçam a imagem corporativa da empresa.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="page-servicos" class="page hidden">
+    <div class="section">
+      <div class="container">
+        <div class="section-title">
+          <h2>Serviços da Chimambo SU</h2>
+          <p>Estrutura e apoio para clientes, famílias e empresas.</p>
+        </div>
+        <div class="grid">
+          <div class="card"><h3>Doméstica</h3><p>Limpeza e organização com equipa profissional e de confiança.</p></div>
+          <div class="card"><h3>Babá</h3><p>Cuidados responsáveis para os seus filhos, com calma e segurança.</p></div>
+          <div class="card"><h3>Jardinagem</h3><p>Manutenção de jardins e exteriores com detalhe e cuidado.</p></div>
+          <div class="card"><h3>Consultoria Digital</h3><p>Estratégia digital e apoio para potenciar a presença da marca.</p></div>
+          <div class="card"><h3>Manutenção & Suporte</h3><p>Assistência contínua e organização para processos mais simples.</p></div>
+          <div class="card"><h3>Recrutamento</h3><p>Seleção e acompanhamento de perfis para cada necessidade.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="page-sobre" class="page hidden">
+    <div class="section">
+      <div class="container split">
+        <div class="panel">
+          <div class="card">
+            <span class="badge">Fluxo simples</span>
+            <h3>1. Peça um serviço</h3>
+            <p>Escolha o serviço, descreva as suas necessidades e indique a melhor data.</p>
+          </div>
+          <div class="card">
+            <span class="badge">Acompanhamento</span>
+            <h3>2. Acompanhe a execução</h3>
+            <p>Receba atualizações por WhatsApp e verifique o estado do pedido a qualquer momento.</p>
+          </div>
+          <div class="card">
+            <span class="badge">Suporte</span>
+            <h3>3. Estamos disponíveis</h3>
+            <p>Fale com a equipa para esclarecer dúvidas, ajustar horários ou solicitar alterações.</p>
+          </div>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+          <br>
+            
+            <br>
+          <br>
+          <br>
+          <br>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="page-contacto" class="page hidden">
+    <div class="section">
+      <div class="container">
+        <div class="panel">
+          <h3 style="margin-bottom:16px;">Contacto</h3>
+          <form id="contactForm">
+            <div class="form-group"><label for="contactNome">Nome</label><input type="text" id="contactNome" required /></div>
+            <div class="form-group"><label for="contactEmail">Email</label><input type="email" id="contactEmail" required /></div>
+            <div class="form-group"><label for="contactMensagem">Mensagem</label><textarea id="contactMensagem" required></textarea></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Enviar mensagem</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="page-recrutamento" class="page hidden">
+    <div class="section">
+      <div class="container">
+        <div class="panel">
+          <h3 style="margin-bottom:16px;">Candidate-se</h3>
+          <form id="uploadForm">
+            <div class="form-group"><label for="titulo">Nome completo</label><input type="text" id="titulo" required /></div>
+            <div class="form-group"><label for="disciplinaMaterial">Serviço pretendido</label><select id="disciplinaMaterial"><option value="">Selecione</option><option>Doméstica</option><option>Babá</option><option>Jardinagem</option><option>Consultoria Digital</option><option>Manutenção & Suporte</option><option>Recrutamento</option></select></div>
+            <div class="form-group"><label for="arquivo">Currículo</label><input type="file" id="arquivo" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" /></div>
+            <div class="form-group"><label for="descricao">Descrição</label><textarea id="descricao"></textarea></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Enviar candidatura</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="page-pedido" class="page hidden">
+    <div class="section">
+      <div class="container">
+        <div class="panel">
+          <h3 style="margin-bottom:16px;">Solicitar serviço</h3>
+          <form id="pedidoForm">
+            <div class="form-group"><label for="pedidoServico">Tipo de serviço</label><select id="pedidoServico"><option value="">Selecione</option><option>Doméstica</option><option>Babá</option><option>Jardinagem</option><option>Consultoria Digital</option><option>Manutenção & Suporte</option><option>Outros</option></select></div>
+            <div class="form-group"><label for="pedidoDescricao">Descrição</label><textarea id="pedidoDescricao" required></textarea></div>
+            <div class="form-group"><label for="pedidoOrcamento">Periodicidade</label><select id="pedidoOrcamento"><option>Diário</option><option>Semanal</option><option>Mensal</option><option>Anual</option></select></div>
+            <div class="form-group"><label for="pedidoNome">Seu nome</label><input type="text" id="pedidoNome" required /></div>
+            <div class="form-group"><label for="pedidoEmail">Email</label><input type="email" id="pedidoEmail" required /></div>
+            <div class="form-group"><label for="pedidoTelefone">Telefone</label><input type="tel" id="pedidoTelefone" required /></div>
+            <button type="submit" class="btn btn-secondary" style="width:100%;">Enviar pedido</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="page-auth" class="page hidden">
+    <div class="section">
+      <div class="container">
+        <div class="panel" style="max-width: 620px; margin: 0 auto;">
+          <h3 style="margin-bottom:16px;">Acesso à plataforma</h3>
+          <form id="authForm">
+            <div class="form-group"><label for="authEmail">Email</label><input type="email" id="authEmail" required /></div>
+            <div class="form-group"><label for="authSenha">Senha</label><input type="password" id="authSenha" required /></div>
+            <div class="form-group"><label for="authRole">Tipo de acesso</label><select id="authRole"><option value="cliente">Cliente</option><option value="gestor">Gestor</option></select></div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Entrar</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="page-dashboard" class="page hidden">
+    <div class="section">
+      <div class="container">
+        <div class="panel" style="margin-bottom: 16px;">
+          <h3 style="margin-bottom:6px;">Painel</h3>
+          <p id="dashboard-welcome" class="small"></p>
+        </div>
+        <div id="dashboard-content"></div>
+      </div>
+    </div>
+  </section>
 </main>
-<!-- Footer -->
 <footer>
-<div class="container">
-<div class="footer-content">
-<div class="footer-section">
-<h4>Chimambo SU Lda</h4>
-<p>Transformando o ambiente com os nossos serviços</p>
-</div>
-<div class="footer-section">
-<h4>Empresa</h4>
-<ul>
-<li><a href="#" onclick="navigate('/sobre'); return false;">Sobre Nós</a></li>
-<li><a href="#" onclick="navigate('/servicos'); return false;">Serviços</a></li>
-<li><a href="#" onclick="navigate('/contacto'); return false;">Contacto</a></li>
-</ul>
-</div>
-<div class="footer-section">
-<h4>Serviços</h4>
-<ul>
-<li>Doméstica</li>
-<li>Babá</li>
-<li>Jardinagem</li>
-<li>Consultoria Digital</li>
-</ul>
-</div>
-<div class="footer-section">
-<h4>Contacto</h4>
-<ul>
-<li><a href="mailto:manning.chimambo@gmail.com">manning.chimambo@gmail.com</a></li>
-<li><a href="tel:+244972614174">+244 972 614 174</a></li>
-<li>Rua 1, Bairro Benfica, zona 3, Talatona, Luanda, Angola</li>
-</ul>
-</div>
-</div>               
-<div class="footer-bottom">
-                © 2026 Chimambo SU Lda. Todos os direitos reservados.
-</div>
-</div>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>Chimambo SU</h4>
+        <p>Gestão profissional para clientes, recrutamento e pedidos.</p>
+      </div>
+      <div>
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="#" onclick="navigate('/sobre'); return false">Sobre nós</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Serviços</h4>
+        <ul>
+          <li>Doméstica</li>
+          <li>Babá</li>
+          <li>Jardinagem</li>
+          <li>Consultoria Digital</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="mailto:manning.chimambo@gmail.com">manning.chimambo@gmail.com</a></li>
+          <li><a href="tel:+244972614174">+244 972 614 174</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Chimambo SU Lda. Todos os direitos reservados.</div>
+  </div>
 </footer>
 <script>
-let isLoginMode = true;
-
-// Número de WhatsApp da empresa (a partir do contacto: +244 972 614 174)
+let currentUser = null;
 const WHATSAPP_NUMERO = '244972614174';
-
 function navigate(page) {
-// Hide all pages
-document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
-// Remove active from all nav links
-document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
-// Show selected page
-const pageElement = document.getElementById(`page-${getPageId(page)}`);
-if (pageElement) {
-pageElement.classList.remove('hidden');
-            }
-// Mark nav link as active
-const navLink = document.querySelector(`[data-page="${page}"]`);
-if (navLink) {
-navLink.classList.add('active');
-            }
-// Update history
-window.history.pushState({page}, '', page);
-// Scroll to top on every page change
-window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
+  document.querySelectorAll('.page').forEach((p) => p.classList.add('hidden'));
+  document.querySelectorAll('.nav-links a').forEach((link) => link.classList.remove('active'));
+  const pageId = getPageId(page);
+  const pageElement = document.getElementById(`page-${pageId}`);
+  if (pageElement) pageElement.classList.remove('hidden');
+  const navLink = document.querySelector(`[data-page="${page}"]`);
+  if (navLink) navLink.classList.add('active');
+  if (page === '/dashboard') renderDashboard();
+  window.history.pushState({ page }, '', page);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 function getPageId(page) {
-const map = {
-'/': 'home',
-'/servicos': 'servicos',
-'/recrutamento':'recrutamento',
-'/sobre': 'sobre',
-'/contacto': 'contacto',
-'/pedido': 'pedido',
-'/auth': 'auth',
-'/dashboard': 'dashboard'
-            };
-return map[page] || 'home';
-        }
-
-function toggleAuthMode() {
-isLoginMode = !isLoginMode;
-document.getElementById('auth-title').textContent = isLoginMode ? 'Login' : 'Cadastro';
-document.getElementById('confirm-password-group').classList.toggle('hidden');
-document.getElementById('auth-btn').textContent = isLoginMode ? 'Entrar' : 'Cadastrar';
-document.getElementById('auth-toggle-text').textContent = isLoginMode ? 'Não tem conta? ' : 'Já tem conta? ';
-document.getElementById('auth-toggle-link').textContent = isLoginMode ? 'Cadastre-se' : 'Faça login';
-        }
-
-// ---------- Notificações (toast) ----------
+  const map = { '/': 'home', '/servicos': 'servicos', '/sobre': 'sobre', '/contacto': 'contacto', '/recrutamento': 'recrutamento', '/pedido': 'pedido', '/auth': 'auth', '/dashboard': 'dashboard' };
+  return map[page] || 'home';
+}
 function showToast(message, type = 'success') {
-let toast = document.getElementById('app-toast');
-if (!toast) {
-toast = document.createElement('div');
-toast.id = 'app-toast';
-toast.className = 'toast';
-document.body.appendChild(toast);
-            }
-toast.innerHTML = message;
-toast.className = `toast ${type} show`;
-clearTimeout(toast._timeoutId);
-toast._timeoutId = setTimeout(() => {
-toast.classList.remove('show');
-            }, 6000);
-        }
-
-// ---------- Envio automático para o WhatsApp ----------
+  let toast = document.getElementById('app-toast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'app-toast';
+    toast.className = 'toast';
+    document.body.appendChild(toast);
+  }
+  toast.innerHTML = message;
+  toast.className = `toast ${type} show`;
+  clearTimeout(toast._timeoutId);
+  toast._timeoutId = setTimeout(() => toast.classList.remove('show'), 6000);
+}
+function saveUser(user) {
+  currentUser = user;
+  localStorage.setItem('chimambo-user', JSON.stringify(user));
+}
+function loadUser() {
+  const raw = localStorage.getItem('chimambo-user');
+  if (raw) currentUser = JSON.parse(raw);
+}
 function enviarParaWhatsApp(mensagem) {
-const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`;
-const novaJanela = window.open(url, '_blank');
-if (!novaJanela) {
-showToast(`Não foi possível abrir o WhatsApp automaticamente (verifique o bloqueador de pop-ups). <a href="${url}" target="_blank" style="color:#fff;text-decoration:underline;">Clique aqui para continuar</a>.`, 'error');
-return false;
-            }
-return true;
-        }
-
-// ---------- Formulário: Recrutamento ----------
-document.getElementById('uploadForm').addEventListener('submit', function(e) {
-e.preventDefault();
-const nome = document.getElementById('titulo').value.trim();
-const servicoSelect = document.getElementById('disciplinaMaterial');
-const servico = servicoSelect.options[servicoSelect.selectedIndex].text;
-const arquivo = document.getElementById('arquivo').files[0];
-const descricao = document.getElementById('descricao').value.trim();
-
-let mensagem = 'Olá! Gostaria de me candidatar a um serviço.\n\n';
-mensagem += `*Nome:* ${nome}\n`;
-mensagem += `*Serviço pretendido:* ${servico}\n`;
-if (descricao) {
-mensagem += `*Sobre mim:* ${descricao}\n`;
-            }
-if (arquivo) {
-mensagem += `\n📎 Ficheiro: ${arquivo.name} (vou enviar o ficheiro nesta conversa)`;
-            }
-
-if (enviarParaWhatsApp(mensagem)) {
-showToast('Candidatura enviada! Anexe o seu currículo na conversa do WhatsApp que abriu.');
-this.reset();
-            }
-        });
-
-// ---------- Formulário: Contacto ----------
-document.getElementById('contactForm').addEventListener('submit', function(e) {
-e.preventDefault();
-const nome = document.getElementById('contactNome').value.trim();
-const email = document.getElementById('contactEmail').value.trim();
-const msg = document.getElementById('contactMensagem').value.trim();
-
-let mensagem = 'Olá! Tenho uma mensagem através do site.\n\n';
-mensagem += `*Nome:* ${nome}\n`;
-mensagem += `*Email:* ${email}\n`;
-mensagem += `*Mensagem:* ${msg}`;
-
-if (enviarParaWhatsApp(mensagem)) {
-showToast('Mensagem enviada! A abrir o WhatsApp...');
-this.reset();
-            }
-        });
-
-// ---------- Formulário: Pedido de Serviço ----------
-document.getElementById('pedidoForm').addEventListener('submit', function(e) {
-e.preventDefault();
-const servicoSelect = document.getElementById('pedidoServico');
-const servico = servicoSelect.options[servicoSelect.selectedIndex].text;
-const descricao = document.getElementById('pedidoDescricao').value.trim();
-const orcamentoSelect = document.getElementById('pedidoOrcamento');
-const periodicidade = orcamentoSelect.options[orcamentoSelect.selectedIndex].text;
-const nome = document.getElementById('pedidoNome').value.trim();
-const email = document.getElementById('pedidoEmail').value.trim();
-const telefone = document.getElementById('pedidoTelefone').value.trim();
-
-let mensagem = 'Olá! Gostaria de solicitar um serviço.\n\n';
-mensagem += `*Serviço:* ${servico}\n`;
-mensagem += `*Descrição:* ${descricao}\n`;
-mensagem += `*Periodicidade:* ${periodicidade}\n`;
-mensagem += `*Nome:* ${nome}\n`;
-mensagem += `*Email:* ${email}\n`;
-mensagem += `*Telefone:* ${telefone}`;
-
-if (enviarParaWhatsApp(mensagem)) {
-showToast('Pedido enviado! A abrir o WhatsApp...');
-this.reset();
-            }
-        });
-
-// ---------- Formulário: Autenticação (simulado) ----------
-document.getElementById('authForm').addEventListener('submit', function(e) {
-e.preventDefault();
-if (isLoginMode) {
-showToast('Sessão iniciada com sucesso!');
-this.reset();
-navigate('/dashboard');
-            } else {
-showToast('Conta criada com sucesso! Agora faça login.');
-this.reset();
-toggleAuthMode();
-            }
-        });
-
-// Handle page back button
-window.addEventListener('popstate', (e) => {
-const page = e.state?.page || '/';
-navigate(page);
-        });
-// Initialize on page load
-document.addEventListener('DOMContentLoaded', () => {
-navigate('/');
-        });
+  const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensagem)}`;
+  const novaJanela = window.open(url, '_blank');
+  if (!novaJanela) {
+    showToast('Não foi possível abrir o WhatsApp automaticamente. <a href="' + url + '" target="_blank" style="color:#fff;text-decoration:underline;">Clique aqui</a>.', 'error');
+    return false;
+  }
+  return true;
+}
+function renderDashboard() {
+  const welcome = document.getElementById('dashboard-welcome');
+  const content = document.getElementById('dashboard-content');
+  if (!welcome || !content) return;
+  if (!currentUser) {
+    welcome.textContent = 'Ainda não iniciou sessão.';
+    content.innerHTML = '<div class="panel"><h3>Acesso restrito</h3><p>Faça login para ver o painel.</p><a href="#" class="btn btn-primary" onclick="navigate(\'/auth\'); return false">Entrar</a></div>';
+    return;
+  }
+  const isManager = currentUser.role === 'gestor';
+  welcome.textContent = isManager ? `Bem-vindo, ${currentUser.name}. Aqui está o painel de gestão.` : `Bem-vindo, ${currentUser.name}. Aqui estão os seus pedidos e candidaturas.`;
+  if (isManager) {
+    content.innerHTML = `
+      <div class="grid">
+        <div class="card"><h3>Pedidos ativos</h3><p style="font-size:2rem; color:var(--blue);">18</p></div>
+        <div class="card"><h3>Candidaturas</h3><p style="font-size:2rem; color:var(--blue);">72</p></div>
+        <div class="card"><h3>Documentos</h3><p style="font-size:2rem; color:var(--blue);">128</p></div>
+      </div>
+      <div class="grid" style="margin-top:20px;">
+        <div class="card"><h3>Relatório executivo</h3><ul><li>Taxa de conclusão: 82%</li><li>Pedidos entregues: 74%</li><li>Recrutamento fechado: 31%</li></ul></div>
+        <div class="card"><h3>Pedidos recentes</h3><ul><li>REQ-1187 — CRM personalizado</li><li>REQ-1194 — Plataforma de vagas</li><li>REQ-1198 — Campanha de lançamento</li></ul></div>
+      </div>
+    `;
+  } else {
+    content.innerHTML = `
+      <div class="grid">
+        <div class="card"><h3>Pedidos</h3><p style="font-size:2rem; color:var(--blue);">3</p></div>
+        <div class="card"><h3>Candidaturas</h3><p style="font-size:2rem; color:var(--blue);">2</p></div>
+        <div class="card"><h3>Documentos</h3><p style="font-size:2rem; color:var(--blue);">5</p></div>
+      </div>
+      <div class="grid" style="margin-top:20px;">
+        <div class="card"><h3>Os seus pedidos</h3><ul><li>REQ-1148 — Landing page institucional</li><li>REQ-1155 — Gestão de redes sociais</li><li>REQ-1161 — Portal de recrutamento</li></ul></div>
+        <div class="card"><h3>As suas candidaturas</h3><ul><li>APP-002 — Analista de Marketing</li><li>APP-003 — Desenvolvedor Front-end</li></ul></div>
+      </div>
+    `;
+  }
+}
+document.getElementById('uploadForm').addEventListener('submit', function (event) {
+  event.preventDefault();
+  const nome = document.getElementById('titulo').value.trim();
+  const servico = document.getElementById('disciplinaMaterial').selectedOptions[0].text;
+  const arquivo = document.getElementById('arquivo').files[0];
+  const descricao = document.getElementById('descricao').value.trim();
+  let mensagem = 'Olá! Gostaria de me candidatar a um serviço.\n\n';
+  mensagem += `*Nome:* ${nome}\n`;
+  mensagem += `*Serviço pretendido:* ${servico}\n`;
+  if (descricao) mensagem += `*Sobre mim:* ${descricao}\n`;
+  if (arquivo) mensagem += `\n📎 Ficheiro: ${arquivo.name}`;
+  if (enviarParaWhatsApp(mensagem)) {
+    showToast('Candidatura enviada para o WhatsApp.');
+    this.reset();
+  }
+});
+document.getElementById('contactForm').addEventListener('submit', function (event) {
+  event.preventDefault();
+  const nome = document.getElementById('contactNome').value.trim();
+  const email = document.getElementById('contactEmail').value.trim();
+  const mensagem = document.getElementById('contactMensagem').value.trim();
+  let texto = 'Olá! Tenho uma mensagem através do site.\n\n';
+  texto += `*Nome:* ${nome}\n`;
+  texto += `*Email:* ${email}\n`;
+  texto += `*Mensagem:* ${mensagem}`;
+  if (enviarParaWhatsApp(texto)) {
+    showToast('Mensagem enviada.');
+    this.reset();
+  }
+});
+document.getElementById('pedidoForm').addEventListener('submit', function (event) {
+  event.preventDefault();
+  const servico = document.getElementById('pedidoServico').selectedOptions[0].text;
+  const descricao = document.getElementById('pedidoDescricao').value.trim();
+  const periodicidade = document.getElementById('pedidoOrcamento').selectedOptions[0].text;
+  const nome = document.getElementById('pedidoNome').value.trim();
+  const email = document.getElementById('pedidoEmail').value.trim();
+  const telefone = document.getElementById('pedidoTelefone').value.trim();
+  let texto = 'Olá! Gostaria de solicitar um serviço.\n\n';
+  texto += `*Serviço:* ${servico}\n`;
+  texto += `*Descrição:* ${descricao}\n`;
+  texto += `*Periodicidade:* ${periodicidade}\n`;
+  texto += `*Nome:* ${nome}\n`;
+  texto += `*Email:* ${email}\n`;
+  texto += `*Telefone:* ${telefone}`;
+  if (enviarParaWhatsApp(texto)) {
+    showToast('Pedido enviado.');
+    this.reset();
+  }
+});
+document.getElementById('authForm').addEventListener('submit', function (event) {
+  event.preventDefault();
+  const email = document.getElementById('authEmail').value.trim();
+  const senha = document.getElementById('authSenha').value.trim();
+  const role = document.getElementById('authRole').value;
+  if (!email || !senha) {
+    showToast('Preencha todos os campos.', 'error');
+    return;
+  }
+  const user = { name: role === 'gestor' ? 'Gestor Chimambo' : 'Cliente Chimambo', email, role: role === 'gestor' ? 'gestor' : 'cliente', company: role === 'gestor' ? 'Chimambo SU' : 'Cliente' };
+  saveUser(user);
+  showToast('Sessão iniciada com sucesso.');
+  this.reset();
+  navigate('/dashboard');
+});
+window.addEventListener('popstate', (event) => { const page = event.state?.page || '/'; navigate(page); });
+document.addEventListener('DOMContentLoaded', () => { loadUser(); navigate('/'); });
 </script>
 </body>
 </html>
